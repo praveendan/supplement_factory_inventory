@@ -300,7 +300,8 @@ export default function LogSales() {
 
     dbSalesInstance
     .add(logSnapshot)
-    .then(_ => {
+    .then((docRef) => {
+      setCurrentDoc(docRef.id);
       setIsSaving(false);
       showNotificationMessage("success", "Saved the log and updated inventory successfully.");
       setIsEditable(false);
